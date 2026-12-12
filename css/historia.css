@@ -959,11 +959,11 @@ linear-gradient(
 
     font-size:1.35rem;
 
-    font-weight:400;
+    font-weight:500;
 
-    line-height:2;
+    line-height:1.9;
 
-    color:#241b12;
+    color:#17110b;
 
     margin-bottom:28px;
 
@@ -976,7 +976,7 @@ linear-gradient(
 
 .identity-content strong{
 
-    color:#17110b;
+    color:#080604;
 
     font-weight:700;
 
