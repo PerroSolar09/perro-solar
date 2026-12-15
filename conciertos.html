@@ -1,272 +1,63 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="theme-color" content="#000000">
     <title>Conciertos | Perro Solar</title>
-
+    <meta name="description" content="Próximamente más conciertos de Perro Solar.">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/conciertos.css">
-    <link rel="stylesheet" href="css/boleteria.css?v=20261126-1">
-
+    <link rel="stylesheet" href="css/conciertos.css?v=20261215-1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-
-
 <body>
-
-
 <header>
-
     <div class="logo">
-
         <a href="index.html" aria-label="Inicio">
-
-            <img
-                src="images/Logo/perrosolarlogo.png"
-                alt="Perro Solar">
-
+            <img src="images/Logo/perrosolarlogo.png" alt="Perro Solar">
         </a>
-
     </div>
-
-
-    <button
-        class="menu-toggle"
-        aria-label="Abrir menú">
-
-        <span></span>
-        <span></span>
-        <span></span>
-
+    <button class="menu-toggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
     </button>
-
-
     <nav>
-
-        <a href="historia.html">
-            Historia
-        </a>
-
-        <a href="musica.html">
-            Música
-        </a>
-
-        <a href="galeria.html">
-            Galería
-        </a>
-
-        <a href="conciertos.html">
-            Conciertos
-        </a>
-
-        <a href="contacto.html">
-            Contacto
-        </a>
-
+        <a href="historia.html">Historia</a>
+        <a href="musica.html">Música</a>
+        <a href="galeria.html">Galería</a>
+        <a href="conciertos.html" aria-current="page">Conciertos</a>
+        <a href="contacto.html">Contacto</a>
     </nav>
-
 </header>
 
-
-<main>
-
-
-    <section class="concerts">
-
-
-        <div class="concert-container">
-
-
-            <!-- ENCABEZADO -->
-
-            <div class="concert-header">
-
-                <span class="concert-kicker">
-                    PRÓXIMO CONCIERTO
-                </span>
-
-                <div class="concert-line"></div>
-
-            </div>
-
-
-            <!-- EVENTO -->
-
-            <article class="concert-event">
-
-
-                <!-- FLYER -->
-
-                <div class="concert-poster">
-
-                    <img
-                        src="images/flyers/perro-solar-vintage-bar-12-diciembre-2026.webp"
-                        alt="Afiche oficial de Perro Solar en Perro Solar en concierto, sábado 12 de diciembre de 2026">
-
-                </div>
-
-
-                <!-- INFORMACIÓN -->
-
-                <div class="concert-content">
-
-
-                    <div class="event-date">
-
-                        <span class="date-day">
-                            12
-                        </span>
-
-                        <div class="date-text">
-
-                            <span>
-                                SÁBADO
-                            </span>
-
-                            <span>
-                                DICIEMBRE
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="event-time">
-                        HORA POR CONFIRMAR
-                    </div>
-
-
-                    <div class="event-divider"></div>
-
-
-                    <div class="event-venue">
-
-                        <span class="venue-label">
-                            LUGAR
-                        </span>
-
-                        <h1>
-                            Vintage Bar
-                        
-                        </h1>
-
-                        <p>
-                            Cra. 4 #3A-11, segundo piso<br>Sopó, Cundinamarca
-                        </p>
-
-
-                        <a
-                            href="https://maps.app.goo.gl/qTSiULn45UEyFrDJ9"
-                            class="maps-link"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Cómo llegar a Vintage Bar en Google Maps">
-
-                            <span>Ver ubicación en Google Maps</span>
-                            <span class="maps-arrow" aria-hidden="true">→</span>
-
-                        </a>
-
-                    </div>
-
-
-                    <div class="free-entry">
-
-                        <span>
-                            PREVENTA PRÓXIMAMENTE
-                        </span>
-
-                    </div>
-
-
-                </div>
-
-
-            </article>
-
-
-        </div>
-
-
-    </section>
-
-
-
-    <!-- PREVENTA PERRO SOLAR · 12 DICIEMBRE 2026 -->
-    <section class="presale-section" aria-labelledby="presale-title">
-        <div class="presale-container">
-            <div class="presale-eyebrow">BOLETERÍA OFICIAL · PERRO SOLAR</div>
-            <div class="presale-card">
-                <div class="presale-copy">
-                    <p class="presale-kicker">PRÓXIMA FECHA</p>
-                    <h2 id="presale-title">Perro Solar en concierto</h2>
-                    <p class="presale-description">Celebra la Navidad con Perro Solar en Vintage Bar, Sopó. La boleta incluye una cerveza. Asegura tu lugar comprando tu entrada anticipada. Pago seguro con Wompi y envío automático de tu entrada con código QR.</p>
-                    <ul class="presale-details">
-                        <li><span class="presale-label">FECHA</span><span>Sábado 12 de diciembre de 2026</span></li>
-                        <li><span class="presale-label">LUGAR</span><span>Vintage Bar · Sopó, Cundinamarca</span></li>
-                        <li class="presale-address-row"><span class="presale-label">DIRECCIÓN</span><span>Cra. 4 #3A-11, segundo piso, Sopó<br><a class="presale-map-link" href="https://maps.app.goo.gl/qTSiULn45UEyFrDJ9" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps <span aria-hidden="true">↗</span></a></span></li>
-                        <li><span class="presale-label">PREVENTA</span><span class="presale-price">$15.000 COP <small>por entrada</small></span></li>
-                        
-                    </ul>
-                    <form id="presale-form" class="presale-form" data-event-slug="perro-solar-happy-christmas-fest-vintage-bar-2026-12-12">
-                        <label for="buyer-name">NOMBRE COMPLETO</label>
-                        <input id="buyer-name" name="buyer_name" type="text" minlength="2" maxlength="120" autocomplete="name" required>
-
-                        <label for="buyer-email">CORREO ELECTRÓNICO</label>
-                        <input id="buyer-email" name="buyer_email" type="email" maxlength="254" autocomplete="email" required>
-
-                        <label for="ticket-quantity">CANTIDAD DE ENTRADAS</label>
-                        <select id="ticket-quantity" name="quantity" required>
-                            <option value="1">1 entrada</option>
-                            <option value="2">2 entradas</option>
-                            <option value="3">3 entradas</option>
-                            <option value="4">4 entradas</option>
-                            <option value="5">5 entradas</option>
-                        </select>
-
-                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAFxOwmR3eEPRBoDd" data-theme="dark"></div>
-                        <button class="presale-button" id="presale-submit" type="submit">COMPRAR ENTRADAS</button>
-                    </form>
-                    <p class="presale-status" id="presale-status" role="status" aria-live="polite">Completa tus datos para reservar tus entradas. El pago se realiza de forma segura a través de Wompi y recibirás tu entrada con código QR en tu correo.</p>
-                </div>
-                <div class="presale-aside">
-                    <img
-                        class="presale-event-poster"
-                        src="images/flyers/perro-solar-vintage-bar-12-diciembre-2026.webp"
-                        alt="Afiche oficial del concierto de Perro Solar en Happy Christmas Fest · Vintage Bar">
-                </div>
-            </div>
+<main class="concerts-page">
+    <section class="coming-soon" aria-labelledby="coming-soon-title">
+        <div class="coming-soon__content">
+            <video
+                class="coming-soon__logo"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="images/Logo/perrosolarlogo.png"
+                aria-label="Logo animado de Perro Solar">
+                <source src="images/Banda/perro_animado_HB.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este video.
+            </video>
+            <div class="coming-soon__divider" aria-hidden="true"></div>
+            <p class="coming-soon__eyebrow">PERRO SOLAR</p>
+            <h1 id="coming-soon-title">PRÓXIMAMENTE<br>MÁS CONCIERTOS</h1>
+            <p class="coming-soon__message">Nos vemos muy pronto.</p>
         </div>
     </section>
-
 </main>
 
-
 <footer>
-
-    <p>
-        © 2026 Perro Solar · Todos los derechos reservados.
-    </p>
-
+    <p>© 2026 Perro Solar · Todos los derechos reservados.</p>
 </footer>
 
-
-<script src="js/conciertos.js?v=20261201-2"></script>
-
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="js/conciertos.js?v=20261215-1"></script>
 </body>
-
 </html>
