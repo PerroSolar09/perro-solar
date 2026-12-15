@@ -1,929 +1,115 @@
 /*====================================================
-    CONCIERTOS
+  CONCIERTOS · PANTALLA PRÓXIMAMENTE
 =====================================================*/
 
-main {
-
-    min-height: calc(100vh - 95px);
-
+.concerts-page {
+    min-height: calc(100vh - 145px);
     margin-top: 55px;
-
     display: flex;
-
-    flex-direction: column;
-
-}
-
-
-/*====================================================
-    SECCIÓN PRINCIPAL
-=====================================================*/
-
-.concerts {
-
-    flex: 1;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    padding: 55px 40px 70px;
-
     background:
-        radial-gradient(
-            circle at 50% 45%,
-            rgba(181, 130, 35, .045),
-            transparent 48%
-        ),
+        radial-gradient(ellipse at 50% 42%, rgba(181, 130, 35, .09), transparent 48%),
         #000;
-
 }
 
-
-/*====================================================
-    CONTENEDOR
-=====================================================*/
-
-.concert-container {
-
+.coming-soon {
     width: 100%;
-
-    max-width: 1180px;
-
-    margin: 0 auto;
-
-}
-
-
-/*====================================================
-    ENCABEZADO
-=====================================================*/
-
-.concert-header {
-
+    min-height: calc(100vh - 145px);
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
-    gap: 22px;
-
-    margin-bottom: 42px;
-
-}
-
-
-.concert-kicker {
-
-    font-family: "Cinzel", serif;
-
-    font-size: .82rem;
-
-    font-weight: 600;
-
-    letter-spacing: 4px;
-
-    color: var(--dorado);
-
-    white-space: nowrap;
-
-}
-
-
-.concert-line {
-
-    width: 70px;
-
-    height: 1px;
-
-    background: var(--dorado);
-
-    opacity: .65;
-
-}
-
-
-/*====================================================
-    EVENTO
-=====================================================*/
-
-.concert-event {
-
-    width: 100%;
-
-    display: grid;
-
-    grid-template-columns: minmax(400px, 540px) minmax(360px, 1fr);
-
-    align-items: center;
-
-    justify-content: center;
-
-    gap: 85px;
-
-}
-
-
-/*====================================================
-    FLYER
-=====================================================*/
-
-/*====================================================
-    FLYER — EFECTO VISUAL
-=====================================================*/
-
-.concert-poster {
-
-    position: relative;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    isolation: isolate;
-
-}
-
-
-/*====================================================
-    HALO DETRÁS DEL FLYER
-=====================================================*/
-
-.concert-poster::before {
-
-    content: "";
-
-    position: absolute;
-
-    width: 78%;
-
-    height: 82%;
-
-    left: 11%;
-
-    top: 9%;
-
-    background: rgba(0, 155, 130, .16);
-
-    filter: blur(65px);
-
-    border-radius: 50%;
-
-    z-index: -1;
-
-    opacity: .8;
-
-}
-
-
-/*====================================================
-    FLYER
-=====================================================*/
-
-.concert-poster img {
-
-    display: block;
-
-    width: 100%;
-
-    max-width: 520px;
-
-    height: auto;
-
-    position: relative;
-
-    z-index: 1;
-
-    box-shadow:
-        0 25px 55px rgba(0, 0, 0, .75),
-        0 5px 20px rgba(0, 0, 0, .55);
-
-    animation: flyerFloat 6s ease-in-out infinite;
-
-    transition:
-        transform .5s ease,
-        box-shadow .5s ease;
-
-}
-
-
-/*====================================================
-    MOVIMIENTO SUTIL
-=====================================================*/
-
-@keyframes flyerFloat {
-
-    0%,
-    100% {
-
-        transform: translateY(0);
-
-    }
-
-    50% {
-
-        transform: translateY(-5px);
-
-    }
-
-}
-
-
-/*====================================================
-    HOVER
-=====================================================*/
-
-.concert-poster:hover img {
-
-    transform: scale(1.015);
-
-    box-shadow:
-        0 30px 65px rgba(0, 0, 0, .85),
-        0 8px 25px rgba(0, 0, 0, .65);
-
-}
-
-
-.concert-poster img {
-
-    display: block;
-
-    width: 100%;
-
-    max-width: 520px;
-
-    height: auto;
-
-}
-
-
-/*====================================================
-    INFORMACIÓN
-=====================================================*/
-
-.concert-content {
-
-    min-height: 480px;
-
-    padding-left: 55px;
-
-    border-left: 1px solid rgba(181, 130, 35, .55);
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    align-items: flex-start;
-
-}
-
-
-/*====================================================
-    FECHA
-=====================================================*/
-
-.event-date {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 18px;
-
-}
-
-
-.date-day {
-
-    font-family: "Cinzel", serif;
-
-    font-size: clamp(4rem, 6vw, 5.5rem);
-
-    font-weight: 500;
-
-    line-height: .85;
-
-    color: var(--dorado);
-
-}
-
-
-.date-text {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 3px;
-
-    font-family: "Cinzel", serif;
-
-    font-size: 1.15rem;
-
-    font-weight: 600;
-
-    letter-spacing: 3px;
-
-    line-height: 1.25;
-
-    color: #f4f1ea;
-
-}
-
-
-/*====================================================
-    HORA
-=====================================================*/
-
-.event-time {
-
-    margin-top: 22px;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: 1.15rem;
-
-    font-weight: 500;
-
-    letter-spacing: 4px;
-
-    color: #d8d5cf;
-
-}
-
-
-/*====================================================
-    DIVISOR
-=====================================================*/
-
-.event-divider {
-
-    width: 55px;
-
-    height: 1px;
-
-    margin: 30px 0;
-
-    background: var(--dorado);
-
-    opacity: .7;
-
-}
-
-
-/*====================================================
-    LUGAR
-=====================================================*/
-
-.event-venue {
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: flex-start;
-
-}
-
-
-.venue-label {
-
-    margin-bottom: 10px;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: .7rem;
-
-    font-weight: 600;
-
-    letter-spacing: 3px;
-
-    color: #8d8982;
-
-}
-
-
-.event-venue h1 {
-
-    margin: 0;
-
-    font-family: "Cinzel", serif;
-
-    font-size: clamp(1.7rem, 3vw, 2.35rem);
-
-    font-weight: 600;
-
-    line-height: 1.18;
-
-    letter-spacing: 1px;
-
-    color: #f4f1ea;
-
-}
-
-
-.event-venue p {
-
-    margin: 15px 0 0;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: .98rem;
-
-    font-weight: 300;
-
-    line-height: 1.7;
-
-    color: #bdb9b1;
-
-}
-
-
-/*====================================================
-    GOOGLE MAPS
-=====================================================*/
-
-.maps-link {
-
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    margin-top: 20px;
-
-    padding-bottom: 5px;
-
-    font-family: "Inter", sans-serif;
-
-    font-size: .8rem;
-
-    font-weight: 500;
-
-    letter-spacing: .7px;
-
-    color: var(--dorado);
-
-    text-decoration: none;
-
-    border-bottom: 1px solid rgba(181, 130, 35, .45);
-
-    transition:
-        color .25s ease,
-        border-color .25s ease,
-        gap .25s ease;
-
-}
-
-
-.maps-link:hover {
-
-    color: #f4f1ea;
-
-    border-bottom-color: #f4f1ea;
-
-    gap: 15px;
-
-}
-
-
-.maps-arrow {
-
-    font-size: 1rem;
-
-}
-
-
-/*====================================================
-    ENTRADA LIBRE
-=====================================================*/
-
-.free-entry {
-
-    margin-top: 42px;
-
-    padding: 9px 17px;
-
-    border: 1px solid rgba(181, 130, 35, .55);
-
-}
-
-
-.free-entry span {
-
-    font-family: "Cinzel", serif;
-
-    font-size: .78rem;
-
-    font-weight: 600;
-
-    letter-spacing: 2.5px;
-
-    color: var(--dorado);
-
-}
-
-
-/*====================================================
-    FOOTER
-=====================================================*/
-
-footer {
-
+    padding: 48px 24px 64px;
     text-align: center;
+}
 
-    padding: 12px 0 18px;
+.coming-soon__content {
+    width: min(100%, 760px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
 
+.coming-soon__logo {
+    display: block;
+    width: min(78vw, 520px);
+    max-height: 48vh;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 34px rgba(0, 0, 0, .7));
+}
+
+.coming-soon__divider {
+    width: 58px;
+    height: 1px;
+    margin: 28px 0 22px;
+    background: var(--dorado, #b58223);
+    opacity: .8;
+}
+
+.coming-soon__eyebrow {
+    margin: 0 0 16px;
+    color: var(--dorado, #b58223);
+    font-family: "Inter", sans-serif;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: 5px;
+}
+
+.coming-soon h1 {
+    margin: 0;
+    color: #f4f1ea;
+    font-family: "Cinzel", serif;
+    font-size: clamp(1.65rem, 4vw, 2.65rem);
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: 2.5px;
+}
+
+.coming-soon__message {
+    margin: 17px 0 0;
+    color: #aaa59b;
+    font-family: "Inter", sans-serif;
     font-size: .95rem;
-
+    font-weight: 300;
+    letter-spacing: 1px;
 }
-
-
-/*====================================================
-    TABLET
-=====================================================*/
-
-@media (max-width: 950px) {
-
-    .concerts {
-
-        padding: 45px 30px 60px;
-
-    }
-
-
-    .concert-event {
-
-        grid-template-columns: minmax(320px, 440px) minmax(300px, 1fr);
-
-        gap: 55px;
-
-    }
-
-
-    .concert-content {
-
-        padding-left: 40px;
-
-        min-height: 420px;
-
-    }
-
-
-    .date-day {
-
-        font-size: 4rem;
-
-    }
-
-
-    .date-text {
-
-        font-size: 1rem;
-
-    }
-
-
-    .event-venue h1 {
-
-        font-size: 1.65rem;
-
-    }
-
-}
-
-
-/*====================================================
-    MÓVIL
-=====================================================*/
 
 @media (max-width: 700px) {
-
-    main {
-
+    .concerts-page {
+        min-height: calc(100svh - 150px);
         margin-top: 75px;
-
     }
 
-
-    .concerts {
-
+    .coming-soon {
+        min-height: calc(100svh - 150px);
         padding: 35px 20px 50px;
-
-        align-items: flex-start;
-
     }
 
-
-    .concert-container {
-
-        max-width: 560px;
-
+    .coming-soon__logo {
+        width: min(88vw, 440px);
+        max-height: 42vh;
     }
 
-
-    .concert-header {
-
-        margin-bottom: 28px;
-
-        gap: 15px;
-
+    .coming-soon__divider {
+        margin: 23px 0 19px;
     }
 
-
-    .concert-kicker {
-
-        font-size: .72rem;
-
-        letter-spacing: 3px;
-
-    }
-
-
-    .concert-line {
-
-        width: 35px;
-
-    }
-
-
-    .concert-event {
-
-        display: flex;
-
-        flex-direction: column;
-
-        gap: 35px;
-
-    }
-
-
-    .concert-poster {
-
-        width: 100%;
-
-    }
-
-
-    .concert-poster img {
-
-        width: 100%;
-
-        max-width: 520px;
-
-    }
-
-
-    .concert-content {
-
-        width: 100%;
-
-        min-height: auto;
-
-        padding: 5px 0 0;
-
-        border-left: none;
-
-        border-top: 1px solid rgba(181, 130, 35, .45);
-
-        padding-top: 32px;
-
-        align-items: center;
-
-        text-align: center;
-
-    }
-
-
-    .event-date {
-
-        justify-content: center;
-
-    }
-
-
-    .date-day {
-
-        font-size: 4rem;
-
-    }
-
-
-    .date-text {
-
-        text-align: left;
-
-        font-size: 1rem;
-
-    }
-
-
-    .event-time {
-
-        margin-top: 17px;
-
-        font-size: 1rem;
-
-    }
-
-
-    .event-divider {
-
-        margin: 25px auto;
-
-    }
-
-
-    .event-venue {
-
-        align-items: center;
-
-    }
-
-
-    .venue-label {
-
-        margin-bottom: 8px;
-
-    }
-
-
-    .event-venue h1 {
-
-        font-size: 1.55rem;
-
-        line-height: 1.25;
-
-    }
-
-
-    .event-venue p {
-
-        font-size: .9rem;
-
-        line-height: 1.6;
-
-    }
-
-
-    .maps-link {
-
-        margin-top: 17px;
-
-    }
-
-
-    .free-entry {
-
-        margin-top: 32px;
-
-    }
-
-
-    footer {
-
-        padding: 18px 15px;
-
-        font-size: .85rem;
-
-    }
-
-}
-
-
-/*====================================================
-    TELÉFONOS PEQUEÑOS
-=====================================================*/
-
-@media (max-width: 480px) {
-
-    .concerts {
-
-        padding: 25px 15px 40px;
-
-    }
-
-
-    .concert-header {
-
-        margin-bottom: 22px;
-
-    }
-
-
-    .concert-kicker {
-
+    .coming-soon__eyebrow {
         font-size: .65rem;
-
-        letter-spacing: 2.5px;
-
+        letter-spacing: 4px;
     }
 
-
-    .concert-event {
-
-        gap: 28px;
-
+    .coming-soon h1 {
+        font-size: clamp(1.35rem, 6vw, 2rem);
+        letter-spacing: 1.5px;
     }
 
-
-    .concert-content {
-
-        padding-top: 27px;
-
-    }
-
-
-    .date-day {
-
-        font-size: 3.5rem;
-
-    }
-
-
-    .date-text {
-
+    .coming-soon__message {
         font-size: .85rem;
-
-        letter-spacing: 2px;
-
     }
-
-
-    .event-time {
-
-        font-size: .9rem;
-
-        letter-spacing: 3px;
-
-    }
-
-
-    .event-venue h1 {
-
-        font-size: 1.35rem;
-
-    }
-
-
-    .event-venue p {
-
-        font-size: .85rem;
-
-    }
-
-
-    .maps-link {
-
-        font-size: .75rem;
-
-    }
-
-
-    .free-entry {
-
-        padding: 8px 14px;
-
-    }
-
-
-    .free-entry span {
-
-        font-size: .7rem;
-
-    }
-
 }
-@media (max-width: 700px) {
 
-    .concert-poster::before {
-
-        width: 85%;
-
-        height: 85%;
-
-        left: 7.5%;
-
-        top: 7.5%;
-
-        filter: blur(50px);
-
-        opacity: .65;
-
-    }
-
-    .concert-poster img {
-
+@media (prefers-reduced-motion: reduce) {
+    .coming-soon__logo {
         animation: none;
-
     }
-
 }
