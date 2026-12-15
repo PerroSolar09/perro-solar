@@ -113,3 +113,17 @@
         animation: none;
     }
 }
+
+/* Centrar el aviso legal únicamente en la página de conciertos */
+.concerts-page + footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.concerts-page + footer p {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+}
