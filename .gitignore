@@ -1,6 +1,11 @@
-.DS_Store
 
-# Archivos temporales del sistema y copias locales
+# Archivos del sistema
 .DS_Store
 **/.DS_Store
+
+# Copias de seguridad
 *.bak
+
+# Archivos locales y temporales
+.vscode/
+supabase/.temp/
