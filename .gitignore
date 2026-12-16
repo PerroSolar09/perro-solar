@@ -1,1 +1,5 @@
 .DS_Store
+# Archivos locales y temporales
+.DS_Store
+.vscode/
+supabase/.temp/
