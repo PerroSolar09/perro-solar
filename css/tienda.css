@@ -341,3 +341,35 @@
   .product-description{min-height:0}
   .cart-fab{right:15px;bottom:15px}
 }
+
+
+/* Checkout · formulario de compra */
+.checkout-modal{
+  position:fixed;inset:0;z-index:1600;display:none;align-items:center;justify-content:center;
+  padding:20px;background:rgba(0,0,0,.82);backdrop-filter:blur(5px);overflow-y:auto;
+}
+.checkout-modal.open{display:flex}
+.checkout-dialog{
+  position:relative;width:min(560px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;
+  padding:34px;background:#101010;border:1px solid rgba(200,154,74,.5);
+  box-shadow:0 20px 70px #000b;
+}
+.checkout-close{position:absolute;top:12px;right:18px;color:#eee;font-size:2rem;line-height:1}
+.checkout-dialog h2{margin:10px 0;color:#f5f0e7;font:600 1.5rem var(--titulo)}
+.checkout-intro{margin-bottom:22px;color:#aaa;font:300 .84rem/1.7 var(--texto)}
+#checkout-form{display:grid;gap:13px}
+#checkout-form label{display:grid;gap:7px;color:#d5bd92;font:500 .72rem var(--texto);letter-spacing:.5px}
+#checkout-form label span{display:inline;color:#888;font-weight:300}
+#checkout-form input,#checkout-form textarea{
+  width:100%;padding:12px 13px;border:1px solid rgba(200,154,74,.36);border-radius:0;
+  outline:none;background:#090909;color:#f4f0e8;font:400 .84rem var(--texto);
+}
+#checkout-form input:focus,#checkout-form textarea:focus{border-color:var(--dorado)}
+#checkout-form textarea{resize:vertical}
+.checkout-summary{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:16px 0;border-top:1px solid #49391f;color:#ddd;font:400 .85rem var(--texto)}
+.checkout-summary strong{color:#f0d49c;font-weight:700}
+.checkout-submit{width:100%;padding:15px;border:1px solid var(--dorado);background:var(--dorado);color:#090909;font:700 .75rem var(--texto);letter-spacing:1.2px;text-transform:uppercase}
+.checkout-submit:disabled{opacity:.55;cursor:wait}
+.checkout-legal{color:#888;font:300 .68rem/1.6 var(--texto);text-align:center}
+.checkout-error{min-height:1em;color:#ef9a90;font:400 .76rem/1.5 var(--texto)}
+@media(max-width:600px){.checkout-dialog{padding:28px 20px}.checkout-modal{align-items:flex-start;padding:12px}.checkout-dialog{max-height:calc(100dvh - 24px)}}
