@@ -24,7 +24,7 @@
   return [...map.values()];
  }
  function render(){
-  const items=grouped().filter(p=>filter==="all"||p.product_type===filter);
+  const items=grouped().filter(p=>filter==="all"||p.product_type===filter||(filter==="sticker"&&p.product_type==="bundle"));
   document.getElementById("product-count").textContent=items.length+" productos";
   if(!items.length){grid.innerHTML='<p class="empty-state">No hay productos en esta categoría.</p>';return;}
   grid.innerHTML=items.map(p=>{
@@ -36,13 +36,20 @@
   }).join("");
   grid.querySelectorAll(".add-cart").forEach(btn=>btn.addEventListener("click",()=>addToCart(btn.dataset.key,btn.closest(".product-card"))));
  }
+ function availableStock(p){
+  if(p.product_type==="bundle"){
+   const components=products.filter(x=>x.product_type==="sticker"&&x.track_inventory);
+   return components.length?Math.min(...components.map(x=>x.stock_quantity||0)):0;
+  }
+  return p.track_inventory?(p.stock_quantity||0):999;
+ }
  function addToCart(sku,card){
   const p=products.find(x=>x.sku===sku);if(!p)return;
   const size=card.querySelector(".size-select")?.value;
   const variant=p.product_type==="shirt"?products.find(x=>x.product_type==="shirt"&&x.reference_code===p.reference_code&&x.size===size):p;
   if(!variant)return;
   const key=variant.sku, existing=cart.find(x=>x.sku===key);
-  const available=variant.stock_quantity||0;
+  const available=availableStock(variant);
   if(existing && existing.quantity>=available){alert("No hay más unidades disponibles de esta talla.");return;}
   if(!existing && available<1){alert("Este producto está agotado.");return;}
   if(existing)existing.quantity++;else cart.push({...variant,quantity:1});
