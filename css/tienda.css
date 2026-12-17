@@ -1,0 +1,55 @@
+/* PERRO SOLAR · TIENDA */
+.shop{min-height:100vh;padding:150px 5vw 70px;max-width:1500px;margin:auto}
+.shop-hero{text-align:center;padding:25px 0 44px}
+.eyebrow{font-size:.72rem;letter-spacing:4px;color:var(--dorado);font-weight:600}
+.shop-hero h1{font:600 clamp(2.2rem,5vw,4.6rem)/1.15 var(--titulo);letter-spacing:2px;margin:14px 0}
+.shop-hero h1 span{color:var(--dorado)}
+.intro{max-width:620px;margin:0 auto;color:#bdbdbd;font-weight:300}
+.shop-rule{width:90px;height:1px;background:var(--dorado);margin:30px auto 0}
+.shop-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:25px 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filter{padding:9px 18px;border:1px solid #51412b;border-radius:30px;color:#ddd;font-size:.78rem;letter-spacing:1px;text-transform:uppercase}
+.filter:hover,.filter.active{background:var(--dorado);border-color:var(--dorado);color:#090909}
+.product-count{font-size:.78rem;color:#929292}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.product-card{background:linear-gradient(145deg,#141414,#0b0b0b);border:1px solid rgba(200,154,74,.16);min-width:0}
+.product-image{width:100%;aspect-ratio:1.15/1;object-fit:contain;background:#e7e5e2;padding:12px}
+.product-info{padding:20px}
+.product-kicker{font-size:.68rem;color:var(--dorado);letter-spacing:2px;text-transform:uppercase}
+.product-info h2{font:600 1.05rem/1.4 var(--titulo);margin:7px 0}
+.product-description{color:#aaa;font-size:.82rem;min-height:42px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.product-price{font-weight:700;color:#f0d49c;font-size:1.05rem}
+.stock-label{font-size:.7rem;color:#a9a9a9}
+.product-actions{display:flex;gap:10px;margin-top:15px;align-items:center}
+.size-select{min-width:80px;max-width:100px;background:#111;border:1px solid #66502d;color:#eee;padding:11px 8px}
+.add-cart{flex:1;background:linear-gradient(180deg,#e7c26d,#c89a4a);color:#111;padding:12px 14px;font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.add-cart:disabled{opacity:.45;cursor:not-allowed}
+.loading,.empty-state{grid-column:1/-1;text-align:center;color:#aaa;padding:60px 10px}
+.shop-note{text-align:center;border-top:1px solid rgba(200,154,74,.2);margin-top:70px;padding:35px 15px;color:#aaa;font-size:.82rem}
+.shop-note p{color:var(--dorado);letter-spacing:3px;font-size:.7rem;margin-bottom:8px}
+.cart-fab{position:fixed;right:25px;bottom:25px;z-index:1200;background:var(--dorado);color:#090909;padding:14px 20px;font-weight:700;box-shadow:0 8px 30px #0009}
+.cart-fab span{display:inline-grid;place-items:center;background:#111;color:#e9c77f;border-radius:50%;width:23px;height:23px;margin-left:7px}
+.cart-panel{position:fixed;z-index:1400;right:0;top:0;height:100dvh;width:min(430px,100%);background:#101010;border-left:1px solid #6b512b;padding:28px;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .3s ease}
+.cart-panel.open{transform:translateX(0)}
+.cart-backdrop{position:fixed;inset:0;background:#0009;z-index:1300;opacity:0;pointer-events:none;transition:opacity .3s}
+.cart-backdrop.open{opacity:1;pointer-events:auto}
+.cart-heading{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #44351f;padding-bottom:18px}
+.cart-heading h2{font:600 1.5rem var(--titulo)}
+.cart-heading h2 span{font:400 .8rem var(--texto);color:var(--dorado)}
+.icon-button{color:#eee;font-size:2rem}
+.cart-items{overflow:auto;flex:1;padding:18px 0}
+.cart-empty{color:#888;text-align:center;padding:30px 0}
+.cart-line{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #292929}
+.cart-line img{width:65px;height:65px;object-fit:contain;background:#ddd}
+.cart-line strong{display:block;font-size:.8rem}
+.cart-line small{color:#aaa}
+.remove-line{color:#d5ae6b;font-size:1.2rem;padding:6px}
+.cart-footer{border-top:1px solid #44351f;padding-top:18px}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:16px}
+.cart-total strong{color:#f0d49c}
+.checkout-soon{width:100%;padding:14px;background:#42351f;color:#c8b28c;font-weight:700}
+.cart-footer p{font-size:.68rem;color:#888;text-align:center;margin-top:10px}
+.shop-footer{text-align:center;color:#777;padding:25px;font-size:.75rem}
+@media(max-width:950px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shop{padding:120px 5vw 50px}.shop-toolbar{align-items:flex-start;flex-direction:column}.product-grid{grid-template-columns:1fr;gap:18px}.product-image{aspect-ratio:1.3/1}.product-info{padding:17px}.cart-fab{right:15px;bottom:15px}}
