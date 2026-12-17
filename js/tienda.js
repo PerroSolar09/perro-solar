@@ -25,6 +25,9 @@
  function grouped(){
   const map=new Map();
   for(const p of products){
+   // Los stickers individuales se conservan como componentes de inventario,
+   // pero el catálogo comercial muestra únicamente el paquete de cuatro.
+   if(p.product_type==="sticker") continue;
    const key=p.product_type==="shirt" ? "shirt-"+p.reference_code : p.sku;
    if(!map.has(key)) map.set(key,{...p,variants:[]});
    map.get(key).variants.push(p);
