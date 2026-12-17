@@ -373,3 +373,9 @@
 .checkout-legal{color:#888;font:300 .68rem/1.6 var(--texto);text-align:center}
 .checkout-error{min-height:1em;color:#ef9a90;font:400 .76rem/1.5 var(--texto)}
 @media(max-width:600px){.checkout-dialog{padding:28px 20px}.checkout-modal{align-items:flex-start;padding:12px}.checkout-dialog{max-height:calc(100dvh - 24px)}}
+
+.payment-return-note{
+  max-width:680px;margin:24px auto 0;padding:16px 20px;
+  border:1px solid rgba(200,154,74,.42);background:rgba(200,154,74,.08);
+  color:#e4d3b3;font:400 .82rem/1.7 var(--texto);text-align:center;
+}
