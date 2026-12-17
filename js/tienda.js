@@ -2,6 +2,7 @@
  const SUPABASE_URL = "https://cnerrzugccdkpyxnbrla.supabase.co";
  const SUPABASE_KEY = "sb_publishable_wmrre7oCJ0RByiwZCXhQog_Jz29_SAD";
  const grid = document.getElementById("product-grid");
+ const SHIPPING_COP = 10000;
  const money = n => new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(Number(n)||0);
  let products = [], filter = "all", cart = [], submitting = false;
  const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -75,7 +76,11 @@
   byId("cart-count").textContent=count;
   byId("cart-fab-count").textContent=count;
   byId("cart-total").textContent=money(total);
-  byId("checkout-total").textContent=money(total);
+  byId("cart-shipping").textContent=money(count?SHIPPING_COP:0);
+  byId("cart-grand-total").textContent=money(total+(count?SHIPPING_COP:0));
+  byId("checkout-subtotal").textContent=money(total);
+  byId("checkout-shipping").textContent=money(count?SHIPPING_COP:0);
+  byId("checkout-total").textContent=money(total+(count?SHIPPING_COP:0));
   byId("checkout-open").disabled=count===0||submitting;
   const el=byId("cart-items");
   el.innerHTML=cart.length?cart.map(x=>'<div class="cart-line"><img src="'+escapeHtml(x.image_front_url||"")+'" alt=""><div><strong>'+escapeHtml(x.name)+'</strong><small>'+(x.size?"Talla "+escapeHtml(x.size)+" · ":"")+money(x.price_cop)+' × '+x.quantity+'</small></div><button class="remove-line" data-sku="'+escapeHtml(x.sku)+'" aria-label="Quitar producto">×</button></div>').join(""):'<p class="cart-empty">Aún no has agregado productos.</p>';
@@ -102,7 +107,10 @@
   byId("checkout-error").textContent="";
   modal.classList.add("open");
   modal.setAttribute("aria-hidden","false");
-  byId("checkout-total").textContent=money(cart.reduce((n,x)=>n+x.quantity*x.price_cop,0));
+  const subtotal=cart.reduce((n,x)=>n+x.quantity*x.price_cop,0);
+  byId("checkout-subtotal").textContent=money(subtotal);
+  byId("checkout-shipping").textContent=money(SHIPPING_COP);
+  byId("checkout-total").textContent=money(subtotal+SHIPPING_COP);
  };
  const closeCheckout=()=>{
   if(submitting)return;
