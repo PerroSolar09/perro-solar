@@ -82,21 +82,32 @@ Deno.serve(async (req) => {
     }
     const order = Array.isArray(orderData) ? orderData[0] : orderData;
     const orderId = String(order.order_id);
-    const totalCop = Number(order.subtotal_cop);
+    const subtotalCop = Number(order.subtotal_cop);
     const expiresAt = new Date(order.expires_at);
-    if (!orderId || !Number.isSafeInteger(totalCop) || totalCop <= 0 || !Number.isFinite(expiresAt.getTime()) || expiresAt.getTime() <= Date.now()) {
+    if (!orderId || !Number.isSafeInteger(subtotalCop) || subtotalCop <= 0 || !Number.isFinite(expiresAt.getTime()) || expiresAt.getTime() <= Date.now()) {
       throw new Error("La reserva devolvió datos inválidos.");
     }
     const reference = "PSSTORE-" + orderId;
+    const {data: savedOrder,error:updateError} = await supabase.from("store_orders")
+      .update({wompi_reference:reference})
+      .eq("id",orderId)
+      .eq("status","pending_payment")
+      .select("subtotal_cop,shipping_cop,total_cop")
+      .single();
+    if (updateError || !savedOrder) throw new Error("No se pudo asociar la referencia del pago.");
+    const shippingCop = Number(savedOrder.shipping_cop);
+    const totalCop = Number(savedOrder.total_cop);
+    if (shippingCop !== 10000 || totalCop !== subtotalCop + shippingCop || !Number.isSafeInteger(totalCop)) {
+      throw new Error("El total del pedido no coincide con la tarifa de envío configurada.");
+    }
     const amountInCents = totalCop * 100;
-    const {error:updateError} = await supabase.from("store_orders")
-      .update({wompi_reference:reference}).eq("id",orderId).eq("status","pending_payment");
-    if (updateError) throw new Error("No se pudo asociar la referencia del pago.");
     const signature = await sha256(reference + String(amountInCents) + "COP" + integritySecret);
     return json(200,{
       success:true,
       order_id:orderId,
       order_number:order.order_number,
+      subtotal_cop:subtotalCop,
+      shipping_cop:shippingCop,
       total_cop:totalCop,
       expires_at:expiresAt.toISOString(),
       checkout:{
