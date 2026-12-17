@@ -157,6 +157,7 @@
    addHidden(wompiForm,"customer-data:email",values.customer_email);
    addHidden(wompiForm,"customer-data:full-name",values.customer_name);
    addHidden(wompiForm,"customer-data:phone-number",values.customer_phone);
+   addHidden(wompiForm,"customer-data:phone-number-prefix","+57");
    document.body.appendChild(wompiForm);
    wompiForm.submit();
   }catch(err){
