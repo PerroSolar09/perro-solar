@@ -94,12 +94,12 @@ Deno.serve(async (req) => {
 
     const { data: order, error: readError } = await supabase
       .from("store_orders")
-      .select("id,order_number,customer_name,customer_email,customer_phone,delivery_address,delivery_city,subtotal_cop,status,wompi_reference,paid_at")
+      .select("id,order_number,customer_name,customer_email,customer_phone,delivery_address,delivery_city,subtotal_cop,shipping_cop,total_cop,status,wompi_reference,paid_at")
       .eq("id", orderId)
       .maybeSingle();
 
     if (readError || !order) return respond(404, { error: "Pedido no encontrado" });
-    if (order.wompi_reference !== tx.reference || order.subtotal_cop * 100 !== tx.amount_in_cents) {
+    if (order.wompi_reference !== tx.reference || order.shipping_cop !== 10000 || order.total_cop !== order.subtotal_cop + order.shipping_cop || order.total_cop * 100 !== tx.amount_in_cents) {
       return respond(400, { error: "El pago no coincide con el pedido" });
     }
 
@@ -154,6 +154,8 @@ Deno.serve(async (req) => {
           lineTotalCop: item.line_total_cop
         })),
         subtotalCop: order.subtotal_cop,
+        shippingCop: order.shipping_cop,
+        totalCop: order.total_cop,
         customerName: order.customer_name,
         deliveryAddress: order.delivery_address,
         deliveryCity: order.delivery_city,
