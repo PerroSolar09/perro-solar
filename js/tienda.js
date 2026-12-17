@@ -42,6 +42,9 @@
   const variant=p.product_type==="shirt"?products.find(x=>x.product_type==="shirt"&&x.reference_code===p.reference_code&&x.size===size):p;
   if(!variant)return;
   const key=variant.sku, existing=cart.find(x=>x.sku===key);
+  const available=variant.stock_quantity||0;
+  if(existing && existing.quantity>=available){alert("No hay más unidades disponibles de esta talla.");return;}
+  if(!existing && available<1){alert("Este producto está agotado.");return;}
   if(existing)existing.quantity++;else cart.push({...variant,quantity:1});
   renderCart();
  }
