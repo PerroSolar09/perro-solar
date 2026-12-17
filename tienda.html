@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Tienda oficial | Perro Solar</title>
+<meta name="description" content="Camisetas y stickers oficiales de Perro Solar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tienda.css?v=1">
+</head>
+<body>
+<header>
+ <div class="logo"><a href="index.html" aria-label="Inicio"><img src="images/Logo/perrosolarlogo.png" alt="Perro Solar"></a></div>
+ <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+ <nav>
+  <a href="historia.html">Historia</a><a href="musica.html">Música</a><a href="galeria.html">Galería</a><a href="conciertos.html">Conciertos</a><a href="tienda.html" aria-current="page">Tienda</a><a href="contacto.html">Contacto</a>
+ </nav>
+</header>
+<main class="shop">
+ <section class="shop-hero">
+  <p class="eyebrow">MERCHANDISING OFICIAL</p>
+  <h1>TIENDA <span>PERRO SOLAR</span></h1>
+  <p class="intro">Lleva contigo el territorio alfa. Diseños oficiales de la banda, disponibles hasta agotar existencias.</p>
+  <div class="shop-rule"></div>
+ </section>
+ <section class="shop-toolbar" aria-label="Filtros de productos">
+  <div class="filters" role="group" aria-label="Categorías">
+   <button class="filter active" data-filter="all">Todo</button>
+   <button class="filter" data-filter="shirt">Camisetas</button>
+   <button class="filter" data-filter="sticker">Stickers</button>
+  </div>
+  <span id="product-count" class="product-count">Cargando catálogo…</span>
+ </section>
+ <section id="product-grid" class="product-grid" aria-live="polite">
+  <p class="loading">Cargando productos oficiales…</p>
+ </section>
+ <section class="shop-note">
+  <p>PRODUCTO OFICIAL · PERRO SOLAR</p>
+  <span>Pronto habilitaremos las compras en línea. Por ahora puedes consultar el catálogo y agregar artículos a tu lista.</span>
+ </section>
+</main>
+<aside class="cart-panel" id="cart-panel" aria-label="Tu selección">
+ <div class="cart-heading"><div><p class="eyebrow">TU SELECCIÓN</p><h2>Carrito <span id="cart-count">0</span></h2></div><button id="cart-close" class="icon-button" aria-label="Cerrar carrito">×</button></div>
+ <div id="cart-items" class="cart-items"><p class="cart-empty">Aún no has agregado productos.</p></div>
+ <div class="cart-footer"><div class="cart-total"><span>Subtotal</span><strong id="cart-total">$0</strong></div><button class="checkout-soon" disabled>Compras en línea próximamente</button><p>Agregar al carrito no reserva unidades ni genera cobros.</p></div>
+</aside>
+<button id="cart-open" class="cart-fab" aria-label="Abrir carrito">Carrito <span id="cart-fab-count">0</span></button>
+<div id="cart-backdrop" class="cart-backdrop"></div>
+<footer class="shop-footer"><p>© 2026 Perro Solar · Todos los derechos reservados.</p></footer>
+<script src="js/tienda.js?v=1"></script>
+</body></html>
