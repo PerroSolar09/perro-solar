@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/tienda.css?v=2">
+<link rel="stylesheet" href="css/tienda.css?v=4">
 </head>
 <body>
 <header>
@@ -40,16 +40,38 @@
  </section>
  <section class="shop-note">
   <p>PRODUCTO OFICIAL · PERRO SOLAR</p>
-  <span>Pronto habilitaremos las compras en línea. Por ahora puedes consultar el catálogo y agregar artículos a tu lista.</span>
+  <span>Selecciona tus diseños y tallas. La compra se confirma únicamente cuando el pago haya sido verificado.</span>
  </section>
 </main>
 <aside class="cart-panel" id="cart-panel" aria-label="Tu selección">
  <div class="cart-heading"><div><p class="eyebrow">TU SELECCIÓN</p><h2>Carrito <span id="cart-count">0</span></h2></div><button id="cart-close" class="icon-button" aria-label="Cerrar carrito">×</button></div>
  <div id="cart-items" class="cart-items"><p class="cart-empty">Aún no has agregado productos.</p></div>
- <div class="cart-footer"><div class="cart-total"><span>Subtotal</span><strong id="cart-total">$0</strong></div><button class="checkout-soon" disabled>Compras en línea próximamente</button><p>Agregar al carrito no reserva unidades ni genera cobros.</p></div>
+ <div class="cart-footer"><div class="cart-total"><span>Subtotal</span><strong id="cart-total">$0</strong></div><div class="cart-total"><span>Envío nacional</span><strong id="cart-shipping">$0</strong></div><div class="cart-total"><span>Total</span><strong id="cart-grand-total">$0</strong></div><button class="checkout-soon" id="checkout-open" disabled>Finalizar compra</button><p>Las unidades se reservan al iniciar el pago. El pedido vence en 30 minutos si no se completa.</p></div>
 </aside>
+<section class="checkout-modal" id="checkout-modal" aria-hidden="true" aria-labelledby="checkout-title">
+ <div class="checkout-dialog" role="dialog" aria-modal="true">
+  <button type="button" class="checkout-close" id="checkout-close" aria-label="Cerrar">×</button>
+  <p class="eyebrow">PERRO SOLAR · TIENDA OFICIAL</p>
+  <h2 id="checkout-title">Datos de entrega</h2>
+  <p class="checkout-intro">Completa tus datos. El envío tiene una tarifa fija de $10.000 a cualquier destino nacional. El pago se procesa de forma segura en Wompi.</p>
+  <form id="checkout-form">
+   <label>Nombre completo<input name="customer_name" autocomplete="name" required minlength="3" maxlength="120"></label>
+   <label>Correo electrónico<input name="customer_email" type="email" autocomplete="email" required maxlength="254"></label>
+   <label>Teléfono<input name="customer_phone" type="tel" autocomplete="tel" required minlength="7" maxlength="20"></label>
+   <label>Dirección de entrega<input name="delivery_address" autocomplete="street-address" required minlength="5" maxlength="250"></label>
+   <label>Ciudad / municipio<input name="delivery_city" autocomplete="address-level2" required minlength="2" maxlength="100"></label>
+   <label>Notas para la entrega <span>(opcional)</span><textarea name="notes" rows="2" maxlength="500"></textarea></label>
+   <div class="checkout-summary"><span>Subtotal</span><strong id="checkout-subtotal">$0</strong></div>
+   <div class="checkout-summary"><span>Envío nacional (Bogotá y resto del país)</span><strong id="checkout-shipping">$10.000</strong></div>
+   <div class="checkout-summary"><span>Total a pagar</span><strong id="checkout-total">$0</strong></div>
+   <button class="checkout-submit" id="checkout-submit" type="submit">Continuar a Wompi</button>
+   <p class="checkout-legal">Al continuar, se creará una reserva temporal de inventario. La compra solo se confirma cuando Wompi verifica el pago.</p>
+   <p class="checkout-error" id="checkout-error" role="alert"></p>
+  </form>
+ </div>
+</section>
 <button id="cart-open" class="cart-fab" aria-label="Abrir carrito">Carrito <span id="cart-fab-count">0</span></button>
 <div id="cart-backdrop" class="cart-backdrop"></div>
 <footer class="shop-footer"><p>© 2026 Perro Solar · Todos los derechos reservados.</p></footer>
-<script src="js/tienda.js?v=1"></script>
+<script src="js/tienda.js?v=4"></script>
 </body></html>
