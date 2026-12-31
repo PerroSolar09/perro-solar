@@ -807,9 +807,16 @@ nav{
 
     right:-100%;
 
-    width:300px;
+    width:min(300px,85vw);
 
     height:100vh;
+    height:100dvh;
+    max-height:100dvh;
+
+    padding:88px 22px 24px;
+
+    overflow-y:auto;
+    overscroll-behavior:contain;
 
     background:#090909;
 
@@ -821,7 +828,9 @@ nav{
 
     align-items:center;
 
-    gap:40px;
+    gap:clamp(14px,3vh,26px);
+
+    z-index:1050;
 
     transition:.45s;
 
@@ -836,6 +845,8 @@ nav.active{
 nav a{
 
     font-size:1rem;
+    flex:0 0 auto;
+    white-space:nowrap;
 
 }
 /*==============================
